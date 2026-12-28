@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Enterprise conference network · Lab review</title>
+<style>
+*{box-sizing:border-box}html{color:#163246;background:#f6f8f8;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+body{margin:0}main,header>div,footer{width:min(1160px,93%);margin:auto}header{background:#112e40;color:white}
+header>div,.bar,.row,.modalbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{min-height:51px;padding:10px 0}header span,.tag,small,th{font-weight:700;letter-spacing:1.6px;font-size:11.5px;text-transform:uppercase}
+header span{color:#a4e3d8}header strong{font-size:13px;font-weight:500}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.4vw,45px);line-height:1.09;letter-spacing:-.039em}h2{font-size:25px;line-height:1.24;letter-spacing:-.028em}
+h3{font-size:17px;margin:16px 0 4px}p{color:#476071}main>.bar{padding:28px 0 20px;align-items:flex-end}
+.bar p{margin-top:8px;font-size:16px}.row{margin-bottom:14px}.tag,small{color:#107065;display:block}.tag{margin-bottom:7px}
+button{color:#1c4959;background:white;border:1px solid #c2d3d6;border-radius:7px;line-height:1.3;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:10px 14px}
+button:hover{border-color:#167a72;background:#effaf7}button:focus-visible,a:focus-visible{outline:3px solid #c57d13;outline-offset:3px}button[aria-pressed=true]{background:#155d60;color:#fff;border-color:#155d60}
+nav,.actions{display:flex;gap:8px;flex-wrap:wrap}nav{margin-bottom:12px}nav button{padding:10px 17px}nav button span{margin-right:7px;font:12px Consolas,monospace;opacity:.86}
+.map,section{background:white;border:1px solid #dbe4e6;border-radius:15px;overflow:hidden}.viewport,.tablewrap{overflow:auto}
+svg{display:block;width:100%;height:auto;min-width:845px}.isLit .halo{stroke:var(--ink,#078679)}.lit{stroke:var(--ink,#078679);stroke-width:4}
+.muted{opacity:.38}.off{opacity:.30}.caption{display:flex;gap:20px;align-items:center;padding:14px 22px;background:#112f41;color:#fff}
+.caption b{color:#a5ecdc;font:600 14px Consolas,monospace;white-space:nowrap}.caption span{font-size:14.5px}
+section{margin:18px 0;padding:25px 28px;display:grid;grid-template-columns:1fr 1fr;gap:28px}section[hidden]{display:none}
+section p{font-size:15px;margin:9px 0 15px;max-width:70ch}section h2+p{margin-top:11px}section .right{border-left:1px solid #dce5e7;padding-left:28px}
+section .actions{margin-top:14px}.data,code{font-family:Consolas,"Courier New",monospace;font-size:.95em;color:#123f58}
+table{border-collapse:collapse;width:100%;font-size:14.5px;white-space:nowrap}th,td{text-align:left;padding:10px 13px 10px 0;border-bottom:1px solid #e0e7e8}
+th{color:#526b79;font-size:10.8px}td:last-child,th:last-child{text-align:right;padding-right:0}tr:last-child td{border:0}
+td.ok{color:#126959;font-weight:650}td.block{color:#954822;font-weight:650}.actions button{font-size:13.5px;padding:8px 11px}
+.route{background:#eef6f5;border-left:3px solid #168778;padding:14px 18px;overflow-wrap:anywhere;margin:16px 0;font:600 15px/1.7 Consolas,monospace;color:#16534f}
+footer{padding:3px 0 30px}footer p{font-size:13.5px}details{border-top:1px solid #d3dfe0;margin:18px 0;padding-top:12px}summary{cursor:pointer;font-weight:650}
+dialog{width:min(1160px,96%);max-height:94vh;overflow:auto;border:0;border-radius:13px;padding:0;background:#fff;color:inherit}
+dialog::backdrop{background:#0f263cbb}.modalbar{position:sticky;top:0;background:white;padding:10px 18px;border-bottom:1px solid #dbe4e6;z-index:1}
+.modalbar h2{font-size:18px}.modalbody{padding:14px;overflow:auto}.modalbody img{display:block;margin:auto;max-width:100%;height:auto;cursor:zoom-in}
+.modalbody img.large{max-width:none;min-width:min(155%,920px);cursor:zoom-out}.modalbody pre{margin:0;background:#132f41;color:#d6f4ee;border-radius:7px;overflow:auto;font:14px/1.5 Consolas,monospace;padding:16px}
+.phone{display:none}.fine{font-size:13.5px;margin-bottom:0}
+@media(max-width:850px){.phone{display:block;font-size:12px;margin:0 0 8px}section{grid-template-columns:1fr;padding:20px;gap:19px}section .right{border:0;padding:0}nav button{padding:9px 12px}main>.bar{padding-top:21px}.caption{align-items:start;flex-direction:column;gap:5px}.caption b{white-space:normal}header>div{gap:5px}svg{min-width:900px}}
+@media(max-width:480px){nav{display:grid;grid-template-columns:1fr 1fr}nav button{text-align:left;font-size:13px}nav button:first-child{grid-column:1/-1}.bar p{font-size:14px}header span{font-size:10px}header strong{font-size:12px}th,td{padding:8px 7px 8px 0}}
+@media print{body{background:#fff}nav,.actions,button,.phone,dialog,details{display:none!important}section[hidden],section{display:block;break-inside:avoid}section .right{border:0;padding:0}svg{min-width:0}.muted,.off{opacity:1}}
+</style></head><body>
+<header><div><span>Network Summit &nbsp; / &nbsp; Engineering lab</span><strong>Cisco Packet Tracer &nbsp; 9.0.1</strong></div></header>
+<main>
+<div class="bar"><div><h1>Enterprise conference network</h1>
+<p>One public IPv4 address serves three client VLANs and a public schedule. Check-in stays private.</p></div>
+<button data-file="topology">View original topology ↗</button></div>
+<nav aria-label="Choose a packet path">
+<button aria-pressed="true" data-view="all"><span>01</span>Overview</button>
+<button aria-pressed="false" data-view="dhcp"><span>02</span>DHCP relay</button>
+<button aria-pressed="false" data-view="pat"><span>03</span>Outbound PAT</button>
+<button aria-pressed="false" data-view="inbound"><span>04</span>Public schedule</button>
+<button aria-pressed="false" data-view="policy"><span>05</span>Access control</button></nav>
+<p class="phone">Scroll the diagram sideways to see all three networks.</p>
+<div class="map"><div class="viewport"><svg viewBox="0 0 1160 370" width="1160" height="370" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="netTitle netDesc">
+<title id="netTitle">Enterprise conference network</title><desc id="netDesc">SW1 joins four client PCs and the schedule server to EDGE. EDGE connects by a private link to HQ and by a public link to the ISP. HQ hosts DHCP and connects to check-in. The ISP connects the visitor and the external DNS and web server.</desc>
+<rect width="1160" height="370" fill="#ffffff" rx="16"/>
+<rect x="9" y="9" width="665" height="352" rx="13" fill="#f1f7f7"/>
+<rect x="686" y="9" width="465" height="150" rx="13" fill="#f3f5fb"/>
+<rect x="686" y="171" width="465" height="190" rx="13" fill="#f8f6ef"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.1">
+<text x="31" y="34" fill="#326960">VENUE</text><text x="708" y="34" fill="#495e8b">HEADQUARTERS</text><text x="708" y="196" fill="#826023">SIMULATED INTERNET</text></g><path data-link="a-sw" d="M171 68 L359 199" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="b-sw" d="M171 145 L359 199" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="ex-sw" d="M171 222 L359 199" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="st-sw" d="M171 299 L359 199" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="web-sw" d="M359 66 L359 199" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="sw-edge" d="M359 199 L575 199" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="edge-hq" d="M575 199 L793 87" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="edge-isp" d="M575 199 L793 259" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="hq-check" d="M793 87 L974 87" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="isp-dns" d="M793 259 L974 210" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><path data-link="isp-off" d="M793 259 L974 312" fill="none" stroke="#91a7ac" stroke-width="2" stroke-linecap="round"/><g data-node="a" transform="translate(171,68)">
+    <circle class="halo" r="23" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="10" fill="#fff" stroke="#bad0d4" stroke-width="1.5"/>
+    <g fill="none" stroke="#275069" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-8.5" width="22" height="14" rx="2"/><path d="M0 6v4m-6 0h12"/></g>
+    <text x="-32" y="-2" text-anchor="end" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">Attendee A</text>
+    <text x="-32" y="16" text-anchor="end" fill="#486073" font-size="13" font-family="Consolas,monospace">VLAN 10</text></g><g data-node="b" transform="translate(171,145)">
+    <circle class="halo" r="23" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="10" fill="#fff" stroke="#bad0d4" stroke-width="1.5"/>
+    <g fill="none" stroke="#275069" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-8.5" width="22" height="14" rx="2"/><path d="M0 6v4m-6 0h12"/></g>
+    <text x="-32" y="-2" text-anchor="end" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">Attendee B</text>
+    <text x="-32" y="16" text-anchor="end" fill="#486073" font-size="13" font-family="Consolas,monospace">VLAN 10</text></g><g data-node="ex" transform="translate(171,222)">
+    <circle class="halo" r="23" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="10" fill="#fff" stroke="#bad0d4" stroke-width="1.5"/>
+    <g fill="none" stroke="#275069" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-8.5" width="22" height="14" rx="2"/><path d="M0 6v4m-6 0h12"/></g>
+    <text x="-32" y="-2" text-anchor="end" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">Exhibitor</text>
+    <text x="-32" y="16" text-anchor="end" fill="#486073" font-size="13" font-family="Consolas,monospace">VLAN 20</text></g><g data-node="st" transform="translate(171,299)">
+    <circle class="halo" r="23" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="10" fill="#fff" stroke="#bad0d4" stroke-width="1.5"/>
+    <g fill="none" stroke="#275069" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-8.5" width="22" height="14" rx="2"/><path d="M0 6v4m-6 0h12"/></g>
+    <text x="-32" y="-2" text-anchor="end" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">Staff</text>
+    <text x="-32" y="16" text-anchor="end" fill="#486073" font-size="13" font-family="Consolas,monospace">VLAN 30</text></g><g data-node="sw" transform="translate(359,199)">
+    <circle class="halo" r="27" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-23" y="-23" width="46" height="46" rx="10" fill="#166d70" stroke="#166d70" stroke-width="1.5"/>
+    <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-7" width="24" height="15" rx="2"/><path d="M-8 -3h2m2 0h2m2 0h2m2 0h2M-8 1h2m2 0h2m2 0h2m2 0h2M6 5h2"/></g>
+    <text x="0" y="44" text-anchor="middle" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">SW1</text>
+    <text x="0" y="62" text-anchor="middle" fill="#486073" font-size="13" font-family="Consolas,monospace">802.1Q trunk</text></g><g data-node="web" transform="translate(359,66)">
+    <circle class="halo" r="23" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="10" fill="#fff" stroke="#bad0d4" stroke-width="1.5"/>
+    <g fill="none" stroke="#275069" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-9" y="-11" width="18" height="22" rx="2"/><path d="M-9 -4H9M-9 3H9M-5 -7.5h1m-1 7h1m-1 7h1"/></g>
+    <text x="31" y="-2" text-anchor="start" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">Schedule</text>
+    <text x="31" y="16" text-anchor="start" fill="#486073" font-size="13" font-family="Consolas,monospace">10.20.0.226</text></g><g data-node="edge" transform="translate(575,199)">
+    <circle class="halo" r="27" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-23" y="-23" width="46" height="46" rx="23" fill="#183954" stroke="#183954" stroke-width="1.5"/>
+    <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="11.5"/><path d="M-7 -1h5l-2.5 -2.5M7 1h-5l2.5 2.5M1 -2v-5l2.5 2.5M-1 2v5l-2.5 -2.5"/></g>
+    <text x="0" y="44" text-anchor="middle" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">EDGE</text>
+    <text x="0" y="62" text-anchor="middle" fill="#486073" font-size="13" font-family="Consolas,monospace">203.0.113.2</text></g><g data-node="hq" transform="translate(793,87)">
+    <circle class="halo" r="27" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-23" y="-23" width="46" height="46" rx="23" fill="#183954" stroke="#183954" stroke-width="1.5"/>
+    <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="11.5"/><path d="M-7 -1h5l-2.5 -2.5M7 1h-5l2.5 2.5M1 -2v-5l2.5 2.5M-1 2v5l-2.5 -2.5"/></g>
+    <text x="0" y="44" text-anchor="middle" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">HQ · DHCP</text>
+    <text x="0" y="62" text-anchor="middle" fill="#486073" font-size="13" font-family="Consolas,monospace">10.255.0.2</text></g><g data-node="isp" transform="translate(793,259)">
+    <circle class="halo" r="27" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-23" y="-23" width="46" height="46" rx="23" fill="#183954" stroke="#183954" stroke-width="1.5"/>
+    <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="11.5"/><path d="M-7 -1h5l-2.5 -2.5M7 1h-5l2.5 2.5M1 -2v-5l2.5 2.5M-1 2v5l-2.5 -2.5"/></g>
+    <text x="0" y="44" text-anchor="middle" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">ISP</text>
+    <text x="0" y="62" text-anchor="middle" fill="#486073" font-size="13" font-family="Consolas,monospace">203.0.113.1</text></g><g data-node="check" transform="translate(974,87)">
+    <circle class="halo" r="23" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="10" fill="#fff" stroke="#bad0d4" stroke-width="1.5"/>
+    <g fill="none" stroke="#275069" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-9" y="-11" width="18" height="22" rx="2"/><path d="M-9 -4H9M-9 3H9M-5 -7.5h1m-1 7h1m-1 7h1"/></g>
+    <text x="31" y="-2" text-anchor="start" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">Check-in</text>
+    <text x="31" y="16" text-anchor="start" fill="#486073" font-size="13" font-family="Consolas,monospace">10.50.0.10</text></g><g data-node="dns" transform="translate(974,210)">
+    <circle class="halo" r="23" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="10" fill="#fff" stroke="#bad0d4" stroke-width="1.5"/>
+    <g fill="none" stroke="#275069" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-9" y="-11" width="18" height="22" rx="2"/><path d="M-9 -4H9M-9 3H9M-5 -7.5h1m-1 7h1m-1 7h1"/></g>
+    <text x="31" y="-2" text-anchor="start" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">DNS + web</text>
+    <text x="31" y="16" text-anchor="start" fill="#486073" font-size="13" font-family="Consolas,monospace">198.51.100.10</text></g><g data-node="off" transform="translate(974,312)">
+    <circle class="halo" r="23" fill="none" stroke="none" stroke-width="2"/>
+    <rect x="-19" y="-19" width="38" height="38" rx="10" fill="#fff" stroke="#bad0d4" stroke-width="1.5"/>
+    <g fill="none" stroke="#275069" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-8.5" width="22" height="14" rx="2"/><path d="M0 6v4m-6 0h12"/></g>
+    <text x="31" y="-2" text-anchor="start" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="650" fill="#17374a">Offsite PC</text>
+    <text x="31" y="16" text-anchor="start" fill="#486073" font-size="13" font-family="Consolas,monospace">198.51.100.130</text></g></svg></div>
+<div class="caption" aria-live="polite"><b id="route"></b><span id="detail"></span></div></div>
+<section id="all">
+<div><span class="tag">Address plan</span><h2>Room for 160 users</h2>
+<p>The simulated venue uses four PCs to exercise three DHCP pools. The schedule server has a static address in VLAN 40. The offsite visitor connects through a separate ISP subnet.</p>
+<div class="tablewrap"><table><thead><tr><th>Group</th><th>Network</th><th>Planned</th><th>Leases available</th></tr></thead>
+<tbody><tr><td>Attendees</td><td><code>10.20.0.0/25</code></td><td>100</td><td>117</td></tr>
+<tr><td>Exhibitors</td><td><code>10.20.0.128/26</code></td><td>40</td><td>51</td></tr>
+<tr><td>Staff</td><td><code>10.20.0.192/27</code></td><td>20</td><td>23</td></tr></tbody></table></div>
+<p class="fine">The lease counts use the configured exclusions. The model tests representative clients. A full venue needs more access ports or wireless capacity.</p></div>
+<div class="right"><span class="tag">Test results</span><h2>What the lab demonstrated</h2>
+<h3>HQ assigned four leases.</h3><p>Two attendees, one exhibitor and one staff PC received addresses. The exhibitor trace shows all four DHCP messages.</p>
+<h3>Three clients used the same local TCP port.</h3><p>EDGE kept the sessions distinct with public ports 1024, 1025 and 1026. Port 80 on the same address published the schedule.</p>
+<h3>Both guest groups reached the public site.</h3><p>Only staff reached private check-in. Select a path above to inspect the packets, router tables and browser results.</p></div></section>
+<section id="dhcp" hidden>
+<div><span class="tag">VLAN 20 · 1.519 simulation seconds</span><h2>How HQ chose the exhibitor pool</h2>
+<p>EDGE received the client broadcast on G0/0.20 and relayed it to HQ. The DHCP relay field, <code>giaddr</code>, contained the gateway address for the client network.</p>
+<div class="route">10.20.0.129 &nbsp;→&nbsp; 10.20.0.128/26 &nbsp;→&nbsp; 10.20.0.140</div>
+<p>The client installed a /26 mask, gateway 10.20.0.129 and DNS 198.51.100.10. Match its hardware address <code>0001.63A0.ADA2</code> in the packet and HQ's lease table.</p>
+<div class="actions"><button data-file="dhcp-giaddr">Relay field</button><button data-file="dhcp-exhibitor">Lease on PC</button><button data-file="HQ-verification">HQ bindings</button></div></div>
+<div class="right"><span class="tag">Simulation mode</span><h2>Follow the exchange</h2>
+<div class="tablewrap"><table><thead><tr><th>Time</th><th>Client action</th><th>Open packet</th></tr></thead>
+<tbody><tr><td>0.000 s</td><td>Broadcasts from 0.0.0.0</td><td><button data-file="dhcp-discover">Discover</button></td></tr>
+<tr><td>1.513 s</td><td>Receives an offer</td><td><button data-file="dhcp-offer">Offer</button></td></tr>
+<tr><td>1.513 s</td><td>Requests the offered address</td><td><button data-file="dhcp-request">Request</button></td></tr>
+<tr><td>1.519 s</td><td>Applies the lease</td><td><button data-file="dhcp-ack">ACK</button></td></tr></tbody></table></div>
+<div class="actions"><button data-file="dhcp-events">18 recorded events</button><button data-file="relay-hq">Packet at HQ</button><button data-file="dhcp-staff">Staff lease</button></div></div></section>
+<section id="pat" hidden>
+<div><span class="tag">Inside local → Inside global</span><h2>Three sessions share one address</h2>
+<p>All three clients connected to <code>198.51.100.10:80</code> from TCP port 1026. EDGE translated each source to a distinct public endpoint.</p>
+<div class="tablewrap"><table><thead><tr><th>Client</th><th>Private source</th><th>Translated source</th></tr></thead>
+<tbody><tr><td>Exhibitor</td><td><code>10.20.0.140:1026</code></td><td><code>203.0.113.2:1024</code></td></tr>
+<tr><td>Staff</td><td><code>10.20.0.200:1026</code></td><td><code>203.0.113.2:1025</code></td></tr>
+<tr><td>Attendee</td><td><code>10.20.0.11:1026</code></td><td><code>203.0.113.2:1026</code></td></tr></tbody></table></div>
+<div class="actions"><button data-file="EDGE-verification">Translation table</button><button data-file="edge">Original IOS capture</button></div></div>
+<div class="right"><span class="tag">Reproduce in Packet Tracer</span><h2>Watch the return traffic</h2>
+<p>Open <code>http://web.test</code> from several venue PCs, then run <code>show ip nat translations</code> on EDGE. Look for DNS on UDP 53 followed by the web connections on TCP 80.</p>
+<p>When a reply arrives on public TCP port 1024 in this capture, EDGE sends it to the exhibitor at 10.20.0.140 port 1026. Dynamic entries expire, so ports can change between runs.</p>
+<div class="actions"><button data-file="exhibitor-web">Exhibitor browser</button><button data-file="attendee-web">Attendee browser</button></div></div></section>
+<section id="inbound" hidden>
+<div><span class="tag">Static PAT · TCP 80</span><h2>Publish only the schedule</h2>
+<p>The offsite PC requests <code>http://schedule.test</code>. The public DNS server returns the WAN address. EDGE translates the destination and sends the connection over VLAN 40.</p>
+<div class="route">203.0.113.2:80 &nbsp;→&nbsp; 10.20.0.226:80</div>
+<p>The visitor never needs a route to 10.20.0.0/24. The server's replies leave through the reverse mapping.</p>
+<div class="actions"><button data-file="schedule-reopened">Offsite browser</button><button data-file="EDGE-verification">Permanent mapping</button></div></div>
+<div class="right"><span class="tag">Why HTTP matters</span><h2>Verify the service at the far end</h2>
+<p>The browser displayed the conference schedule, including the 09:00 keynote. A ping to the router could only establish reachability to that IP. The HTTP page confirms that the request made it through to the published service.</p>
+<p>ACL 104 on the schedule VLAN blocks traffic toward 10.0.0.0/8 and permits packets from the server's TCP source port 80 toward remaining destinations. This rule is stateless.</p>
+<div class="actions"><button data-file="EDGE">EDGE configuration</button><button data-file="ISP">ISP configuration</button></div></div></section>
+<section id="policy" hidden>
+<div><span class="tag">One destination · Three origins</span><h2>Who can open private check-in?</h2>
+<p>Choose a client to trace its path to <code>http://10.50.0.10</code>. Guest paths end at EDGE. Staff traffic follows the private link to HQ without NAT.</p>
+<div class="actions"><button data-role="b" aria-pressed="false">Attendee B</button><button data-role="ex" aria-pressed="false">Exhibitor</button><button data-role="st" aria-pressed="true">Staff</button></div>
+<div class="route" id="decision" aria-live="polite"></div>
+<p>ACL 101 and ACL 102 allow the required DHCP traffic before the private-network deny. Standard ACL 1 selects traffic for NAT overload.</p></div>
+<div class="right"><span class="tag">Paired browser tests</span><h2>Compare the actual responses</h2>
+<div class="tablewrap"><table><thead><tr><th>Group</th><th>Check-in</th><th>Public web</th></tr></thead>
+<tbody><tr><td>Attendee B</td><td><button data-file="attendee-denied">Timeout</button></td><td><button data-file="attendee-web">Loaded</button></td></tr>
+<tr><td>Exhibitor</td><td><button data-file="exhibitor-denied">Timeout</button></td><td><button data-file="exhibitor-web">Loaded</button></td></tr>
+<tr><td>Staff</td><td><button data-file="staff-checkin">Loaded</button></td><td><button data-file="EDGE-verification">PAT entry</button></td></tr></tbody></table></div>
+<p class="fine">The original EDGE capture shows 12 deny matches per guest ACL. Counters measure matching packets, including retries.</p></div></section>
+</main>
+<footer><details><summary>Device configurations and router evidence</summary>
+<div class="actions"><button data-file="SW1">SW1</button><button data-file="EDGE">EDGE</button><button data-file="HQ">HQ</button><button data-file="ISP">ISP</button>
+<button data-file="hq">HQ console</button><button data-file="edge">EDGE console</button><button data-file="HQ-verification">DHCP output</button><button data-file="EDGE-verification">NAT and ACL output</button></div></details>
+<p>Offline review of a Packet Tracer simulation. The diagram illustrates the configured paths. Router tables preserve the original run. The VLAN 20 trace and paired web tests come from the reopened project.</p></footer>
+<dialog aria-labelledby="evidenceTitle"><div class="modalbar"><h2 id="evidenceTitle"></h2><button id="close">Close ×</button></div><div class="modalbody"></div></dialog>
+<script>
+const images={"attendee-denied": "docs/attendee-denied.jpg", "attendee-web": "docs/attendee-web.jpg", "dhcp-ack": "docs/dhcp-ack.jpg", "dhcp-discover": "docs/dhcp-discover.jpg", "dhcp-exhibitor": "docs/dhcp-exhibitor.jpg", "dhcp-giaddr": "docs/dhcp-giaddr.jpg", "dhcp-offer": "docs/dhcp-offer.jpg", "dhcp-request": "docs/dhcp-request.jpg", "dhcp-staff": "docs/dhcp-staff.jpg", "edge": "docs/edge.jpg", "exhibitor-denied": "docs/exhibitor-denied.jpg", "exhibitor-web": "docs/exhibitor-web.jpg", "hq": "docs/hq.jpg", "relay-hq": "docs/relay-hq.jpg", "schedule-reopened": "docs/schedule-reopened.jpg", "staff-checkin": "docs/staff-checkin.jpg", "topology": "docs/topology.png"}, logs={"EDGE-verification": "EDGE#show ip nat translations\nPro  Inside global     Inside local       Outside local      Outside global\nudp 203.0.113.2:1024   10.20.0.140:1025   198.51.100.10:53   198.51.100.10:53\nudp 203.0.113.2:1025   10.20.0.11:1025    198.51.100.10:53   198.51.100.10:53\nudp 203.0.113.2:1026   10.20.0.200:1025   198.51.100.10:53   198.51.100.10:53\nudp 203.0.113.2:1027   10.20.0.11:1026    198.51.100.10:53   198.51.100.10:53\ntcp 203.0.113.2:1024   10.20.0.140:1026   198.51.100.10:80   198.51.100.10:80\ntcp 203.0.113.2:1025   10.20.0.200:1026   198.51.100.10:80   198.51.100.10:80\ntcp 203.0.113.2:1026   10.20.0.11:1026    198.51.100.10:80   198.51.100.10:80\ntcp 203.0.113.2:1027   10.20.0.11:1027    198.51.100.10:80   198.51.100.10:80\ntcp 203.0.113.2:80     10.20.0.226:80     ---                ---\ntcp 203.0.113.2:80     10.20.0.226:80     198.51.100.130:1025198.51.100.130:1025\ntcp 203.0.113.2:80     10.20.0.226:80     198.51.100.130:1026198.51.100.130:1026\n\nEDGE#show ip nat statistics\nTotal translations: 11 (1 static, 10 dynamic, 11 extended)\nOutside Interfaces: GigabitEthernet0/1\nInside Interfaces: GigabitEthernet0/0.10 , GigabitEthernet0/0.20 , GigabitEthernet0/0.30 , GigabitEthernet0/0.40\nHits: 58  Misses: 10\nExpired translations: 0\nDynamic mappings:\nEDGE#show access-lists\nStandard IP access list 1\n    10 permit 10.20.0.0 0.0.0.127 (8 match(es))\n    20 permit 10.20.0.128 0.0.0.63 (4 match(es))\n    30 permit 10.20.0.192 0.0.0.31 (4 match(es))\nExtended IP access list 101\n    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (5 match(es))\n    20 permit udp 10.20.0.0 0.0.0.127 eq bootpc host 10.255.0.2 eq bootps\n    30 deny ip any 10.0.0.0 0.255.255.255 (12 match(es))\n    40 permit ip 10.20.0.0 0.0.0.127 any (13 match(es))\nExtended IP access list 102\n    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (2 match(es))\n    20 permit udp 10.20.0.128 0.0.0.63 eq bootpc host 10.255.0.2 eq bootps\n    30 deny ip any 10.0.0.0 0.255.255.255 (12 match(es))\n    40 permit ip 10.20.0.128 0.0.0.63 any (6 match(es))\nExtended IP access list 104\n    10 deny ip any 10.0.0.0 0.255.255.255\n    20 permit tcp host 10.20.0.226 eq www any (8 match(es))\n\nEDGE#", "HQ-verification": "HQ#show ip dhcp binding\nIP address       Client-ID/              Lease expiration        Type\n                 Hardware address\n10.20.0.10       000A.F3AA.8743           --                     Automatic\n10.20.0.11       0010.1116.D808           --                     Automatic\n10.20.0.140      0001.63A0.ADA2           --                     Automatic\n10.20.0.200      000D.BDD2.D9A9           --                     Automatic\nHQ#show ip dhcp pool\n\nPool ATTENDEES :\n Utilization mark (high/low)    : 100 / 0\n Subnet size (first/next)       : 0 / 0 \n Total addresses                : 126\n Leased addresses               : 2\n Excluded addresses             : 3\n Pending event                  : none\n\n 1 subnet is currently in the pool\n Current index        IP address range                    Leased/Excluded/Total\n 10.20.0.1            10.20.0.1        - 10.20.0.126       2    / 3     / 126\n\nPool EXHIBITORS :\n Utilization mark (high/low)    : 100 / 0\n Subnet size (first/next)       : 0 / 0 \n Total addresses                : 62\n Leased addresses               : 1\n Excluded addresses             : 3\n Pending event                  : none\n\n 1 subnet is currently in the pool\n Current index        IP address range                    Leased/Excluded/Total\n 10.20.0.129          10.20.0.129      - 10.20.0.190       1    / 3     / 62\n\nPool STAFF :\n Utilization mark (high/low)    : 100 / 0\n Subnet size (first/next)       : 0 / 0 \n Total addresses                : 30\n Leased addresses               : 1\n Excluded addresses             : 3\n Pending event                  : none\n\n 1 subnet is currently in the pool\n Current index        IP address range                    Leased/Excluded/Total\n 10.20.0.193          10.20.0.193      - 10.20.0.222       1    / 3     / 30\nHQ#", "dhcp-events": "Time (s),Last Device,At Device,Type\n0.000,--,Exhibitor | VLAN 20,DHCP\n0.000,--,Exhibitor | VLAN 20,DHCP\n0.001,Exhibitor | VLAN 20,SW1,DHCP\n0.001,--,Exhibitor | VLAN 20,DHCP\n0.002,Exhibitor | VLAN 20,SW1,DHCP\n0.002,SW1,EDGE,DHCP\n0.003,SW1,EDGE,DHCP\n0.003,EDGE,HQ,DHCP\n0.004,EDGE,HQ,DHCP\n1.511,HQ,EDGE,DHCP\n1.512,EDGE,SW1,DHCP\n1.513,SW1,Exhibitor | VLAN 20,DHCP\n1.514,Exhibitor | VLAN 20,SW1,DHCP\n1.515,SW1,EDGE,DHCP\n1.516,EDGE,HQ,DHCP\n1.517,HQ,EDGE,DHCP\n1.518,EDGE,SW1,DHCP\n1.519,SW1,Exhibitor | VLAN 20,DHCP", "EDGE": "!\nversion 15.1\nno service timestamps log datetime msec\nno service timestamps debug datetime msec\nno service password-encryption\n!\nhostname EDGE\n!\n!\n!\n!\n!\n!\n!\n!\nip cef\nno ipv6 cef\n!\n!\n!\n!\nlicense udi pid CISCO2911/K9 sn FTX1524YF1M-\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\nspanning-tree mode pvst\n!\n!\n!\n!\n!\n!\ninterface GigabitEthernet0/0\n description SW1_TRUNK\n no ip address\n duplex auto\n speed auto\n!\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 10.20.0.1 255.255.255.128\n ip helper-address 10.255.0.2\n ip nat inside\n ip access-group 101 in\n!\ninterface GigabitEthernet0/0.20\n encapsulation dot1Q 20\n ip address 10.20.0.129 255.255.255.192\n ip helper-address 10.255.0.2\n ip nat inside\n ip access-group 102 in\n!\ninterface GigabitEthernet0/0.30\n encapsulation dot1Q 30\n ip address 10.20.0.193 255.255.255.224\n ip helper-address 10.255.0.2\n ip nat inside\n!\ninterface GigabitEthernet0/0.40\n encapsulation dot1Q 40\n ip address 10.20.0.225 255.255.255.240\n ip nat inside\n ip access-group 104 in\n!\ninterface GigabitEthernet0/1\n description ISP\n ip address 203.0.113.2 255.255.255.252\n ip nat outside\n duplex auto\n speed auto\n!\ninterface GigabitEthernet0/2\n description HQ_PRIVATE_LINK\n ip address 10.255.0.1 255.255.255.252\n duplex auto\n speed auto\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nip nat inside source list 1 interface GigabitEthernet0/1 overload\nip nat inside source static tcp 10.20.0.226 80 203.0.113.2 80 \nip classless\nip route 10.50.0.0 255.255.255.0 10.255.0.2 \nip route 0.0.0.0 0.0.0.0 203.0.113.1 \n!\nip flow-export version 9\n!\n!\naccess-list 1 permit 10.20.0.0 0.0.0.127\naccess-list 1 permit 10.20.0.128 0.0.0.63\naccess-list 1 permit 10.20.0.192 0.0.0.31\naccess-list 101 permit udp any eq bootpc host 255.255.255.255 eq bootps\naccess-list 101 permit udp 10.20.0.0 0.0.0.127 eq bootpc host 10.255.0.2 eq bootps\naccess-list 101 deny ip any 10.0.0.0 0.255.255.255\naccess-list 101 permit ip 10.20.0.0 0.0.0.127 any\naccess-list 102 permit udp any eq bootpc host 255.255.255.255 eq bootps\naccess-list 102 permit udp 10.20.0.128 0.0.0.63 eq bootpc host 10.255.0.2 eq bootps\naccess-list 102 deny ip any 10.0.0.0 0.255.255.255\naccess-list 102 permit ip 10.20.0.128 0.0.0.63 any\naccess-list 104 deny ip any 10.0.0.0 0.255.255.255\naccess-list 104 permit tcp host 10.20.0.226 eq www any\n!\n!\n!\n!\n!\nline con 0\n!\nline aux 0\n!\nline vty 0 4\n login\n!\n!\n!\nend", "HQ": "!\nversion 15.1\nno service timestamps log datetime msec\nno service timestamps debug datetime msec\nno service password-encryption\n!\nhostname HQ\n!\n!\n!\n!\nip dhcp excluded-address 10.20.0.1 10.20.0.9\nip dhcp excluded-address 10.20.0.129 10.20.0.139\nip dhcp excluded-address 10.20.0.193 10.20.0.199\n!\nip dhcp pool ATTENDEES\n network 10.20.0.0 255.255.255.128\n default-router 10.20.0.1\n dns-server 198.51.100.10\nip dhcp pool EXHIBITORS\n network 10.20.0.128 255.255.255.192\n default-router 10.20.0.129\n dns-server 198.51.100.10\nip dhcp pool STAFF\n network 10.20.0.192 255.255.255.224\n default-router 10.20.0.193\n dns-server 198.51.100.10\n!\n!\n!\nip cef\nno ipv6 cef\n!\n!\n!\n!\nlicense udi pid CISCO2911/K9 sn FTX1524JI3J-\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\nspanning-tree mode pvst\n!\n!\n!\n!\n!\n!\ninterface GigabitEthernet0/0\n description VENUE_PRIVATE_LINK\n ip address 10.255.0.2 255.255.255.252\n duplex auto\n speed auto\n!\ninterface GigabitEthernet0/1\n description CHECKIN\n ip address 10.50.0.1 255.255.255.0\n duplex auto\n speed auto\n!\ninterface GigabitEthernet0/2\n no ip address\n duplex auto\n speed auto\n shutdown\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nip classless\nip route 10.20.0.0 255.255.255.0 10.255.0.1 \n!\nip flow-export version 9\n!\n!\n!\n!\n!\n!\n!\nline con 0\n!\nline aux 0\n!\nline vty 0 4\n login\n!\n!\n!\nend", "ISP": "!\nversion 15.1\nno service timestamps log datetime msec\nno service timestamps debug datetime msec\nno service password-encryption\n!\nhostname ISP\n!\n!\n!\n!\n!\n!\n!\n!\nip cef\nno ipv6 cef\n!\n!\n!\n!\nlicense udi pid CISCO2911/K9 sn FTX152498MU-\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\nspanning-tree mode pvst\n!\n!\n!\n!\n!\n!\ninterface GigabitEthernet0/0\n description EDGE\n ip address 203.0.113.1 255.255.255.252\n duplex auto\n speed auto\n!\ninterface GigabitEthernet0/1\n description PUBLIC_DNS_WEB\n ip address 198.51.100.1 255.255.255.128\n duplex auto\n speed auto\n!\ninterface GigabitEthernet0/2\n description OFFSITE_PC\n ip address 198.51.100.129 255.255.255.128\n duplex auto\n speed auto\n!\ninterface Vlan1\n no ip address\n shutdown\n!\nip classless\n!\nip flow-export version 9\n!\n!\n!\n!\n!\n!\n!\nline con 0\n!\nline aux 0\n!\nline vty 0 4\n login\n!\n!\n!\nend", "SW1": "!\nversion 15.0\nno service timestamps log datetime msec\nno service timestamps debug datetime msec\nno service password-encryption\n!\nhostname SW1\n!\n!\n!\n!\n!\n!\nspanning-tree mode pvst\nspanning-tree extend system-id\n!\ninterface FastEthernet0/1\n description ATTENDEES\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\n!\ninterface FastEthernet0/2\n description ATTENDEES\n switchport access vlan 10\n switchport mode access\n spanning-tree portfast\n!\ninterface FastEthernet0/3\n description EXHIBITORS\n switchport access vlan 20\n switchport mode access\n spanning-tree portfast\n!\ninterface FastEthernet0/4\n description STAFF\n switchport access vlan 30\n switchport mode access\n spanning-tree portfast\n!\ninterface FastEthernet0/5\n description SCHEDULE\n switchport access vlan 40\n switchport mode access\n spanning-tree portfast\n!\ninterface FastEthernet0/6\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/7\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/8\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/9\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/10\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/11\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/12\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/13\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/14\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/15\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/16\n description EDGE_G0_0\n switchport trunk allowed vlan 10,20,30,40\n switchport mode trunk\n!\ninterface FastEthernet0/17\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/18\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/19\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/20\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/21\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/22\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/23\n description UNUSED\n shutdown\n!\ninterface FastEthernet0/24\n description UNUSED\n shutdown\n!\ninterface GigabitEthernet0/1\n description UNUSED\n shutdown\n!\ninterface GigabitEthernet0/2\n description UNUSED\n shutdown\n!\ninterface Vlan1\n no ip address\n shutdown\n!\n!\n!\n!\nline con 0\n!\nline vty 0 4\n login\nline vty 5 15\n login\n!\n!\n!\n!\nend"};
+const paths={
+all:['','12 devices','Four venue PCs and a schedule server connect to SW1. EDGE separates the private HQ link from the ISP.'],
+dhcp:['ex-sw sw-edge edge-hq','Exhibitor → SW1 → EDGE → HQ','EDGE relays a DHCP broadcast to 10.255.0.2 and identifies VLAN 20 with giaddr 10.20.0.129.'],
+pat:['a-sw b-sw ex-sw st-sw sw-edge edge-isp isp-dns','Venue → EDGE → ISP → web.test','The client VLANs share 203.0.113.2. EDGE uses translated ports to route replies.'],
+inbound:['isp-off edge-isp sw-edge web-sw','Offsite → ISP → EDGE → SW1 → Schedule','The diagram follows the HTTP request after DNS resolution. EDGE forwards TCP port 80 to VLAN 40.'],
+st:['st-sw sw-edge edge-hq hq-check','Staff → SW1 → EDGE → HQ → Check-in','Staff reached the private site at 10.50.0.10.'],
+ex:['ex-sw sw-edge','Exhibitor → SW1 → EDGE','ACL 102 blocks the request toward 10.50.0.10. Public web access still works.'],
+b:['b-sw sw-edge','Attendee B → SW1 → EDGE','ACL 101 blocks the request toward 10.50.0.10. Public web access still works.']
+};
+const one=s=>document.querySelector(s), many=s=>[...document.querySelectorAll(s)];
+function select(view,role='st'){
+ const [route,label,detail]=paths[view==='policy'?role:view], links=route.split(' '), nodes=route.split(/[ -]/);
+ many('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ many('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===role)));
+ many('section').forEach(s=>s.hidden=s.id!==view);
+ one('svg').style.setProperty('--ink',view==='policy'&&role!=='st'?'#b94c1d':'#087d73');
+ many('[data-node]').forEach(n=>{const active=nodes.includes(n.dataset.node);n.classList.toggle('isLit',active);n.classList.toggle('muted',!!route&&!active)});
+ many('[data-link]').forEach(n=>{const active=links.includes(n.dataset.link);n.classList.toggle('lit',active);n.classList.toggle('off',!!route&&!active)});
+ one('#route').textContent=label;one('#detail').textContent=detail;
+ one('#decision').textContent=role==='st'?'VLAN 30  →  Private route  →  Staff check-in desk':role==='ex'?'VLAN 20  →  ACL 102  →  Request Timeout':'VLAN 10  →  ACL 101  →  Request Timeout';
+}
+many('[data-view]').forEach(b=>b.onclick=()=>select(b.dataset.view));
+many('[data-role]').forEach(b=>b.onclick=()=>select('policy',b.dataset.role));
+const modal=one('dialog'), body=one('.modalbody');
+const titles={'dhcp-discover':'DHCP Discover','dhcp-offer':'DHCP Offer','dhcp-request':'DHCP Request','dhcp-ack':'DHCP ACK','relay-hq':'Relayed packet arriving at HQ','dhcp-giaddr':'Relay agent address at HQ','dhcp-exhibitor':'Exhibitor · VLAN 20 lease','dhcp-staff':'Staff · VLAN 30 lease','attendee-denied':'Attendee B · Private check-in','exhibitor-denied':'Exhibitor · Private check-in','exhibitor-web':'Exhibitor · Public web','attendee-web':'Attendee B · Public web','schedule-reopened':'Offsite visitor · Public schedule','staff-checkin':'Staff · Private check-in',topology:'Original Packet Tracer topology',hq:'HQ · IOS capture',edge:'EDGE · IOS capture','HQ-verification':'HQ · DHCP bindings and pools','EDGE-verification':'EDGE · Translations, statistics and access lists','dhcp-events':'DHCP event list · Simulation Mode'};
+many('[data-file]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.file,title=titles[id]||id+' · IOS configuration',node=document.createElement(images[id]?'img':'pre');
+ one('#evidenceTitle').textContent=title;
+ if(images[id]){node.src=images[id];node.alt=title;node.title='Click to toggle magnification';node.onclick=()=>node.classList.toggle('large')}else node.textContent=logs[id];
+ body.replaceChildren(node);modal.showModal();modal.scrollTop=0;body.scrollLeft=0
+});
+one('#close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};select('all');
+</script>
+</body></html>

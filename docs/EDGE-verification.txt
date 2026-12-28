@@ -1,0 +1,41 @@
+EDGE#show ip nat translations
+Pro  Inside global     Inside local       Outside local      Outside global
+udp 203.0.113.2:1024   10.20.0.140:1025   198.51.100.10:53   198.51.100.10:53
+udp 203.0.113.2:1025   10.20.0.11:1025    198.51.100.10:53   198.51.100.10:53
+udp 203.0.113.2:1026   10.20.0.200:1025   198.51.100.10:53   198.51.100.10:53
+udp 203.0.113.2:1027   10.20.0.11:1026    198.51.100.10:53   198.51.100.10:53
+tcp 203.0.113.2:1024   10.20.0.140:1026   198.51.100.10:80   198.51.100.10:80
+tcp 203.0.113.2:1025   10.20.0.200:1026   198.51.100.10:80   198.51.100.10:80
+tcp 203.0.113.2:1026   10.20.0.11:1026    198.51.100.10:80   198.51.100.10:80
+tcp 203.0.113.2:1027   10.20.0.11:1027    198.51.100.10:80   198.51.100.10:80
+tcp 203.0.113.2:80     10.20.0.226:80     ---                ---
+tcp 203.0.113.2:80     10.20.0.226:80     198.51.100.130:1025198.51.100.130:1025
+tcp 203.0.113.2:80     10.20.0.226:80     198.51.100.130:1026198.51.100.130:1026
+
+EDGE#show ip nat statistics
+Total translations: 11 (1 static, 10 dynamic, 11 extended)
+Outside Interfaces: GigabitEthernet0/1
+Inside Interfaces: GigabitEthernet0/0.10 , GigabitEthernet0/0.20 , GigabitEthernet0/0.30 , GigabitEthernet0/0.40
+Hits: 58  Misses: 10
+Expired translations: 0
+Dynamic mappings:
+EDGE#show access-lists
+Standard IP access list 1
+    10 permit 10.20.0.0 0.0.0.127 (8 match(es))
+    20 permit 10.20.0.128 0.0.0.63 (4 match(es))
+    30 permit 10.20.0.192 0.0.0.31 (4 match(es))
+Extended IP access list 101
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (5 match(es))
+    20 permit udp 10.20.0.0 0.0.0.127 eq bootpc host 10.255.0.2 eq bootps
+    30 deny ip any 10.0.0.0 0.255.255.255 (12 match(es))
+    40 permit ip 10.20.0.0 0.0.0.127 any (13 match(es))
+Extended IP access list 102
+    10 permit udp any eq bootpc host 255.255.255.255 eq bootps (2 match(es))
+    20 permit udp 10.20.0.128 0.0.0.63 eq bootpc host 10.255.0.2 eq bootps
+    30 deny ip any 10.0.0.0 0.255.255.255 (12 match(es))
+    40 permit ip 10.20.0.128 0.0.0.63 any (6 match(es))
+Extended IP access list 104
+    10 deny ip any 10.0.0.0 0.255.255.255
+    20 permit tcp host 10.20.0.226 eq www any (8 match(es))
+
+EDGE#

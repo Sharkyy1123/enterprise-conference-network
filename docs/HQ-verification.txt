@@ -1,0 +1,45 @@
+HQ#show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+10.20.0.10       000A.F3AA.8743           --                     Automatic
+10.20.0.11       0010.1116.D808           --                     Automatic
+10.20.0.140      0001.63A0.ADA2           --                     Automatic
+10.20.0.200      000D.BDD2.D9A9           --                     Automatic
+HQ#show ip dhcp pool
+
+Pool ATTENDEES :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 126
+ Leased addresses               : 2
+ Excluded addresses             : 3
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.20.0.1            10.20.0.1        - 10.20.0.126       2    / 3     / 126
+
+Pool EXHIBITORS :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 1
+ Excluded addresses             : 3
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.20.0.129          10.20.0.129      - 10.20.0.190       1    / 3     / 62
+
+Pool STAFF :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 30
+ Leased addresses               : 1
+ Excluded addresses             : 3
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.20.0.193          10.20.0.193      - 10.20.0.222       1    / 3     / 30
+HQ#
